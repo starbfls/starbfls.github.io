@@ -39,6 +39,27 @@
           src="./assets/writing-desk.svg"
           alt="完整的古典书桌：木质桌面、左右抽屉柜、雕饰桌裙和弯曲桌腿，桌上放着书、羽毛笔与台灯。"
         />
+        <aside class="record-corner record-on-desk" aria-label="书房留声机">
+          <button
+            id="gramophone"
+            class="gramophone-button"
+            aria-expanded="false"
+            aria-controls="record-note"
+            aria-label="留声机，尚未放入唱片"
+          >
+            <img src="./assets/gramophone.svg" alt="黄铜喇叭与木质底座的古典留声机" /><span
+              class="record-label"
+              >留声机<span id="record-state">等待一张唱片</span></span
+            >
+          </button>
+          <div class="record-note" id="record-note" hidden>
+            <p id="record-title">唱片架还空着</p>
+            <p id="record-description">音乐会从这里响起。</p>
+            <button id="close-record-note">收起</button>
+          </div>
+          <audio id="study-audio" preload="none"></audio>
+          <p class="visually-hidden" id="music-status" role="status" aria-live="polite"></p>
+        </aside>
         <div class="books-on-shelf" id="bookshelf" aria-label="可翻阅的日记"></div>
       </div>
       <section class="study-intro">
@@ -48,27 +69,6 @@
       </section>
       <p class="shelf-invitation">选一本金边日记，翻开看看。</p>
       <div class="study-caption"><span class="caption-line"></span>此间，有书，有光。</div>
-      <aside class="record-corner" aria-label="书房留声机">
-        <button
-          id="gramophone"
-          class="gramophone-button"
-          aria-expanded="false"
-          aria-controls="record-note"
-          aria-label="留声机，尚未放入唱片"
-        >
-          <img src="./assets/gramophone.svg" alt="黄铜喇叭与木质底座的古典留声机" /><span
-            class="record-label"
-            >留声机<span id="record-state">等待一张唱片</span></span
-          >
-        </button>
-        <div class="record-note" id="record-note" hidden>
-          <p id="record-title">唱片架还空着</p>
-          <p id="record-description">音乐会从这里响起。</p>
-          <button id="close-record-note">收起</button>
-        </div>
-        <audio id="study-audio" preload="none"></audio>
-        <p class="visually-hidden" id="music-status" role="status" aria-live="polite"></p>
-      </aside>
     </main>
     <dialog class="book-dialog" id="book-preview" aria-labelledby="book-preview-title">
       <button class="dialog-dismiss" id="close-book" aria-label="把书放回书架">×</button>

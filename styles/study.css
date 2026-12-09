@@ -515,3 +515,44 @@
     height: calc(100vw * 1000 / 1440);
   }
 }
+
+.record-corner.record-on-desk {
+  right: auto;
+  bottom: auto;
+  left: 76%;
+  top: 44.5%;
+  width: 13%;
+  max-width: 185px;
+}
+.record-on-desk .gramophone-button {
+  width: 100%;
+}
+.record-on-desk .record-label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 6px 12px;
+  opacity: 0;
+  visibility: hidden;
+  background: #182315ee;
+  border: 1px solid #92774366;
+  transition: opacity 0.2s;
+}
+.record-on-desk:hover .record-label,
+.record-on-desk:focus-within .record-label {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 700px) {
+  .record-corner.record-on-desk {
+    left: calc(50% + 70px);
+    top: 548px;
+    width: 90px;
+    max-width: none;
+  }
+  .record-on-desk .record-label {
+    font-size: 0.75rem;
+  }
+}

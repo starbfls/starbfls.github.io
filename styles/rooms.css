@@ -200,3 +200,54 @@
     }
   }
 }
+
+.room-switcher {
+  position: relative;
+}
+.room-switcher summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 0;
+}
+.room-switcher summary::-webkit-details-marker {
+  display: none;
+}
+.room-switcher summary::after {
+  content: '+';
+  display: inline-block;
+  margin-left: 9px;
+  opacity: 0.6;
+}
+.room-switcher[open] summary::after {
+  content: '−';
+}
+.room-switcher-links {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 185px;
+  padding: 10px;
+  background: var(--room-menu-bg, #edf0e9);
+  border: 1px solid #8a9b8666;
+  box-shadow: 0 12px 35px #06120d33;
+  z-index: 30;
+}
+.room-header .room-switcher-links a {
+  display: block;
+  padding: 9px 13px;
+  border: 0;
+  white-space: nowrap;
+}
+.room-header .room-switcher-links a:hover,
+.room-header .room-switcher-links a[aria-current='page'] {
+  background: #8aa08a26;
+}
+.study-page {
+  --room-menu-bg: #243021;
+}
+.lab-page {
+  --room-menu-bg: #112633;
+}
+.starlight-page {
+  --room-menu-bg: #14233b;
+}

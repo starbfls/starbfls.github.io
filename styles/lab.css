@@ -1,0 +1,275 @@
+.lab-page {
+  background: #0b1720;
+  color: #d5e7e5;
+}
+.lab-page .room-header {
+  color: #c2d7d9;
+  background: linear-gradient(#07121cbf, transparent);
+}
+.lab-room {
+  position: relative;
+  height: 100svh;
+  min-height: 850px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lab-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.lab-architecture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lab-intro {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  pointer-events: none;
+}
+.lab-intro .room-eyebrow {
+  color: #81b9bd;
+}
+.lab-intro h1 {
+  font-family: 'SimSun', serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 12px 0;
+}
+.lab-intro > p:last-child {
+  color: #93adb2;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.robot-assembly {
+  position: absolute;
+  left: 66%;
+  top: 27%;
+  width: 30%;
+  height: 43%;
+}
+.robot-model {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.robot-upper {
+  transform-box: view-box;
+  transform-origin: 240px 365px;
+}
+.robot-forearm {
+  transform-box: view-box;
+  transform-origin: 185px 221px;
+}
+.lab-scene.is-running .robot-upper {
+  animation: robot-shoulder 8s ease-in-out infinite alternate;
+}
+.lab-scene.is-running .robot-forearm {
+  animation: robot-elbow 6s ease-in-out infinite alternate;
+}
+@keyframes robot-shoulder {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes robot-elbow {
+  from {
+    transform: rotate(5deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+.station-highlight {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+  transition:
+    opacity 0.4s,
+    left 0.4s,
+    top 0.4s;
+}
+.lab-scene[data-station='compute'] .station-highlight {
+  left: 27%;
+  top: 39%;
+  width: 40%;
+  height: 31%;
+  background: radial-gradient(ellipse, #72c7c527, transparent 70%);
+}
+.lab-scene[data-station='robot'] .station-highlight {
+  left: 63%;
+  top: 29%;
+  width: 33%;
+  height: 43%;
+  background: radial-gradient(ellipse, #e4a77530, transparent 70%);
+}
+.lab-scene[data-station='servers'] .station-highlight {
+  left: 8%;
+  top: 27%;
+  width: 20%;
+  height: 44%;
+  background: radial-gradient(ellipse, #72c7c52b, transparent 70%);
+}
+.lab-description {
+  position: absolute;
+  left: 48px;
+  bottom: 122px;
+  max-width: 330px;
+  padding: 17px 20px;
+  border-left: 2px solid #6aa2a4;
+  background: linear-gradient(90deg, #0c1a24ec, #0c1a2433);
+}
+.lab-detail-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #729ba1;
+}
+.lab-description h2 {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  font-weight: 400;
+  margin: 5px 0;
+}
+.lab-description > p:last-child {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: #8da8af;
+}
+.lab-controls {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.station-selector {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #102633e8;
+  border: 1px solid #395665;
+}
+.station-selector button,
+.robot-demo {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9eb8bc;
+  padding: 11px 16px;
+  font-size: 0.875rem;
+}
+.station-selector button[aria-pressed='true'] {
+  border-color: #5e9198;
+  background: #27434f;
+  color: #dcf1e9;
+}
+.station-selector button:hover {
+  color: #e1eeee;
+}
+.robot-demo {
+  border-color: #8c714f;
+  background: #182a32;
+  color: #e3ba84;
+}
+.lab-caption {
+  position: absolute;
+  right: 48px;
+  bottom: 20px;
+  font-size: 0.75rem;
+  color: #688a94;
+  letter-spacing: 1px;
+}
+@media (max-width: 700px) {
+  .lab-room {
+    height: auto;
+    min-height: 100svh;
+    padding: 125px 20px 34px;
+  }
+  .lab-scene {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 40px);
+    margin: 38px -20px 0;
+    height: 340px;
+    z-index: 0;
+  }
+  .lab-architecture {
+    object-fit: fill;
+  }
+  .lab-intro {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+  .lab-intro h1 {
+    font-size: 2rem;
+  }
+  .lab-intro .room-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 1.4px;
+  }
+  .lab-intro > p:last-child {
+    font-size: 0.875rem;
+  }
+  .robot-assembly {
+    left: 64%;
+    top: 27%;
+    width: 33%;
+  }
+  .lab-description {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 22px 0;
+    max-width: none;
+    min-height: 140px;
+  }
+  .lab-controls {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .station-selector {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .station-selector button {
+    padding: 10px 6px;
+    font-size: 0.875rem;
+  }
+  .lab-caption {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    text-align: center;
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-upper,
+  .robot-forearm {
+    animation: none !important;
+  }
+}
+
+.lab-intro {
+  isolation: isolate;
+}
+.lab-intro::before {
+  content: '';
+  position: absolute;
+  inset: -17px -25px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 30% 45%, #0b1720dd, #0b172070 55%, #0b172000 78%);
+}

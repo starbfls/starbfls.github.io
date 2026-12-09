@@ -28,5 +28,15 @@ export const ROOM_DEFINITIONS = [
     color: '#4a5664',
     description: '灯还亮着。这里装着小作品、实验，以及尚未完成的念头。',
     theme: 'lab',
+    page: './lab.html',
+  },
+  {
+    name: '闪耀回廊',
+    english: 'THE STARLIGHT WALK',
+    angle: -2.35,
+    color: '#354365',
+    description: '穿过银色拱架，向星光深处慢慢走去。',
+    theme: 'starlight',
+    page: './starlight.html',
   },
 ];

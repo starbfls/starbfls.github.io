@@ -3,5 +3,13 @@
   "tabWidth": 2,
   "printWidth": 100,
   "trailingComma": "all",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": "**/*.svg",
+      "options": {
+        "parser": "html"
+      }
+    }
+  ]
 }

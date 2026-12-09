@@ -1,0 +1,269 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1600 1000"
+  preserveAspectRatio="none"
+  fill="none"
+>
+  <defs>
+    <linearGradient id="lab-wall" x2="0" y2="1">
+      <stop stop-color="#172b36" />
+      <stop offset="1" stop-color="#0c1720" />
+    </linearGradient>
+    <linearGradient id="lab-floor" x2="0" y2="1">
+      <stop stop-color="#203139" />
+      <stop offset="1" stop-color="#0c171e" />
+    </linearGradient>
+    <linearGradient id="lab-steel" x2="1" y2="1">
+      <stop stop-color="#83959a" />
+      <stop offset=".35" stop-color="#334c56" />
+      <stop offset="1" stop-color="#172e38" />
+    </linearGradient>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#102c3b" />
+      <stop offset="1" stop-color="#06111c" />
+    </linearGradient>
+    <radialGradient id="lab-light">
+      <stop stop-color="#80d6d3" stop-opacity=".16" />
+      <stop offset="1" stop-color="#2e8987" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="rack-vents" width="9" height="8" patternUnits="userSpaceOnUse">
+      <path d="M1 1h5" stroke="#57737c" stroke-opacity=".45" />
+    </pattern>
+    <filter id="lab-shadow"><feGaussianBlur stdDeviation="12" /></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#09131d" />
+  <path d="M130 160h1340v525H130Z" fill="url(#lab-wall)" />
+  <path d="M0 0h1600l-130 160H130Z" fill="#13212b" />
+  <path d="m0 0 130 160v525L0 1000Z" fill="#122630" />
+  <path d="m1600 0-130 160v525l130 315Z" fill="#0c202a" />
+  <path d="M130 685h1340l130 315H0Z" fill="url(#lab-floor)" />
+  <path d="M131 164h1338M130 681h1340" stroke="#4b828b" stroke-width="2" />
+  <path
+    d="M270 685 70 1000m460-315-95 315m365-315v315m270-315 95 315m200-315 200 315M0 815h1600M0 924h1600"
+    stroke="#55767d"
+    stroke-opacity=".16"
+  />
+  <path d="M260 89h1080m-1080 13h1080" stroke="#385565" stroke-width="6" />
+  <path d="M270 105h240m90 0h400m90 0h240" stroke="#c6e8df" stroke-width="5" />
+  <path d="M260 160v112h90m990-112v112h-100" stroke="#3a616d" stroke-width="5" />
+  <ellipse cx="800" cy="520" rx="600" ry="400" fill="url(#lab-light)" />
+  <g id="server-racks">
+    <path d="M170 304h103v376H170Z" fill="#0a151d" stroke="#607780" stroke-width="3" />
+    <path d="M274 304l15-14v374l-15 16Z" fill="#253d47" />
+    <rect x="178" y="321" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="327" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="332" r="2" fill="#7bc1bc" />
+    <path d="M240 341h15" stroke="#91a790" />
+    <rect x="178" y="357" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="363" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="368" r="2" fill="#7bc1bc" />
+    <path d="M240 377h15" stroke="#91a790" />
+    <rect x="178" y="393" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="399" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="404" r="2" fill="#7bc1bc" />
+    <path d="M240 413h15" stroke="#91a790" />
+    <rect x="178" y="429" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="435" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="440" r="2" fill="#7bc1bc" />
+    <path d="M240 449h15" stroke="#91a790" />
+    <rect x="178" y="465" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="471" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="476" r="2" fill="#7bc1bc" />
+    <path d="M240 485h15" stroke="#91a790" />
+    <rect x="178" y="501" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="507" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="512" r="2" fill="#7bc1bc" />
+    <path d="M240 521h15" stroke="#91a790" />
+    <rect x="178" y="537" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="543" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="548" r="2" fill="#7bc1bc" />
+    <path d="M240 557h15" stroke="#91a790" />
+    <rect x="178" y="573" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="579" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="584" r="2" fill="#7bc1bc" />
+    <path d="M240 593h15" stroke="#91a790" />
+    <rect x="178" y="609" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="184" y="615" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="251" cy="620" r="2" fill="#7bc1bc" />
+    <path d="M240 629h15" stroke="#91a790" />
+    <path d="M284 304h103v376H284Z" fill="#0a151d" stroke="#607780" stroke-width="3" />
+    <path d="M388 304l15-14v374l-15 16Z" fill="#253d47" />
+    <rect x="292" y="321" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="327" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="332" r="2" fill="#7bc1bc" />
+    <path d="M354 341h15" stroke="#91a790" />
+    <rect x="292" y="357" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="363" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="368" r="2" fill="#7bc1bc" />
+    <path d="M354 377h15" stroke="#91a790" />
+    <rect x="292" y="393" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="399" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="404" r="2" fill="#7bc1bc" />
+    <path d="M354 413h15" stroke="#91a790" />
+    <rect x="292" y="429" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="435" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="440" r="2" fill="#7bc1bc" />
+    <path d="M354 449h15" stroke="#91a790" />
+    <rect x="292" y="465" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="471" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="476" r="2" fill="#7bc1bc" />
+    <path d="M354 485h15" stroke="#91a790" />
+    <rect x="292" y="501" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="507" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="512" r="2" fill="#7bc1bc" />
+    <path d="M354 521h15" stroke="#91a790" />
+    <rect x="292" y="537" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="543" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="548" r="2" fill="#7bc1bc" />
+    <path d="M354 557h15" stroke="#91a790" />
+    <rect x="292" y="573" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="579" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="584" r="2" fill="#7bc1bc" />
+    <path d="M354 593h15" stroke="#91a790" />
+    <rect x="292" y="609" width="87" height="29" rx="2" fill="#243b45" stroke="#395762" />
+    <rect x="298" y="615" width="48" height="17" fill="url(#rack-vents)" />
+    <circle cx="365" cy="620" r="2" fill="#7bc1bc" />
+    <path d="M354 629h15" stroke="#91a790" />
+    <path d="M177 689h221v13H177Z" fill="#071119" />
+    <path d="M211 305v-27h124v27" stroke="#345363" stroke-width="4" />
+    <path
+      d="M285 280v-50h390v37m-375 13v-34h402v21"
+      stroke="#647d7d"
+      stroke-opacity=".6"
+      stroke-width="3"
+    />
+  </g>
+  <g id="workbench">
+    <path d="M443 368h555v225H443Z" fill="#142a34" stroke="#38505a" />
+    <path d="M445 570h550" stroke="#49767f" />
+
+    <path d="M461 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M505 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M549 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M593 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M637 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M681 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M725 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M769 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M813 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M857 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M901 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <path d="M945 380v196" stroke="#3e5e67" stroke-opacity=".25" stroke-dasharray="3 12" />
+    <rect
+      x="465"
+      y="408"
+      width="158"
+      height="114"
+      rx="4"
+      fill="#07121b"
+      stroke="#637d86"
+      stroke-width="3"
+    />
+    <rect x="473" y="416" width="142" height="96" fill="url(#screen)" />
+    <path d="M534 525h21v56h-21Zm-20 56h62v8h-62Z" fill="url(#lab-steel)" />
+    <text x="482" y="435" fill="#8ac4c3" font-family="monospace" font-size="10">
+      robot_ws / terminal
+    </text>
+    <path d="M482 449h87" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M494 458h64" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M482 467h102" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <path d="M482 476h45" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M494 485h72" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M482 494h93" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <rect
+      x="643"
+      y="408"
+      width="158"
+      height="114"
+      rx="4"
+      fill="#07121b"
+      stroke="#637d86"
+      stroke-width="3"
+    />
+    <rect x="651" y="416" width="142" height="96" fill="url(#screen)" />
+    <path d="M712 525h21v56h-21Zm-20 56h62v8h-62Z" fill="url(#lab-steel)" />
+    <text x="660" y="435" fill="#8ac4c3" font-family="monospace" font-size="10">
+      path_planning.py
+    </text>
+    <path d="M660 449h87" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M672 458h64" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M660 467h102" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <path d="M660 476h45" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M672 485h72" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M660 494h93" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <rect
+      x="821"
+      y="408"
+      width="158"
+      height="114"
+      rx="4"
+      fill="#07121b"
+      stroke="#637d86"
+      stroke-width="3"
+    />
+    <rect x="829" y="416" width="142" height="96" fill="url(#screen)" />
+    <path d="M890 525h21v56h-21Zm-20 56h62v8h-62Z" fill="url(#lab-steel)" />
+    <text x="838" y="435" fill="#8ac4c3" font-family="monospace" font-size="10">
+      simulation / workspace
+    </text>
+    <path d="M838 449h87" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M850 458h64" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M838 467h102" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <path d="M838 476h45" stroke="#63b5b4" stroke-width="2" opacity=".65" />
+    <path d="M850 485h72" stroke="#8a9eae" stroke-width="2" opacity=".65" />
+    <path d="M838 494h93" stroke="#d1ac76" stroke-width="2" opacity=".65" />
+    <path d="M434 598h586l44 61H390Z" fill="url(#lab-steel)" stroke="#788f91" />
+    <path d="M390 659h674v15H390Z" fill="#18303b" stroke="#56727d" />
+    <path d="M420 675h24v146h-24Zm585 0h24v146h-24Z" fill="#526970" />
+    <path d="M401 822h64m520 0h64" stroke="#172930" stroke-width="12" />
+    <path d="M440 689h558v40H440Z" fill="#172a33" />
+    <path
+      d="m475 623 119-1 8 19H468Zm178-1h120l7 19H646Zm178 0h120l9 19H824Z"
+      fill="#14242c"
+      stroke="#6e8c92"
+    />
+    <path d="M589 615h16v13h-16Zm178 0h16v13h-16Zm178 0h16v13h-16Z" fill="#7a9a9d" />
+    <path
+      d="M604 675c12 50 32 72 16 127m33-127c-12 63 18 98 0 126"
+      stroke="#2f5863"
+      stroke-width="4"
+    />
+  </g>
+  <g id="chairs" fill="#14242e" stroke="#42606a" stroke-width="2">
+    <path
+      d="M508 723q-18-73 7-78h74q25 5 7 78Zm-10 4h107v20H498Zm49 22h12v86h-12Zm-40 90h91m-43-4-42 26m42-26 42 26"
+    />
+    <path
+      d="M863 723q-18-73 7-78h74q25 5 7 78Zm-10 4h107v20H853Zm49 22h12v86h-12Zm-40 90h91m-43-4-42 26m42-26 42 26"
+    />
+  </g>
+  <g id="robot-cell">
+    <path
+      d="M1092 308h339v304h-339Z"
+      fill="#2a535c"
+      fill-opacity=".14"
+      stroke="#4f7680"
+      stroke-width="4"
+    />
+    <path d="M1094 310h335v55h-335" fill="#233943" />
+    <path d="M1096 367h333m-258 0v241m174-241v241" stroke="#50848d" stroke-opacity=".5" />
+    <path
+      d="m1110 382 102 178m114-178 82 140"
+      stroke="#9fc2c3"
+      stroke-opacity=".1"
+      stroke-width="10"
+    />
+    <path d="M1102 632h318l68 64h-447Z" fill="url(#lab-steel)" stroke="#829b9e" />
+    <path d="M1041 696h447v23h-447Z" fill="#2a414b" stroke="#5e7a82" />
+    <path d="M1072 720h27v136h-27Zm349 0h27v136h-27Z" fill="#4c6470" />
+    <path
+      d="M1035 733h460v152h-460Z"
+      stroke="#d5b166"
+      stroke-opacity=".7"
+      stroke-width="3"
+      stroke-dasharray="22 12"
+    />
+    <path d="M1127 655h99m-83-13v40m29-40v40m29-40v40" stroke="#182f38" stroke-width="4" />
+  </g>
+  <path d="M0 964h1600" stroke="#385d63" stroke-opacity=".4" />
+</svg>

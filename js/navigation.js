@@ -7,6 +7,11 @@ const APPROACH_DURATION = 950;
 
 /** 总览 → 门前停留 → 点击开门 → 连续进入；不再沿楼梯绕行。 */
 export function createNavigation({ rooms, ui }) {
+  const overviewHeight = 6 + Math.max(0, rooms.length - 3) * 2.1;
+  function defaultRadius() {
+    const widthFit = 24.5 / (2 * Math.tan(0.36) * (innerWidth / innerHeight));
+    return innerWidth < 650 ? Math.max(46, widthFit) : 35 + Math.max(0, rooms.length - 3) * 3;
+  }
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const camera = { eye: [23, 16, 28], target: [0, 5.1, 0], fov: 0.72 };
   const state = {
@@ -15,8 +20,8 @@ export function createNavigation({ rooms, ui }) {
     room: null,
     busy: false,
     angle: 0.72,
-    height: 6,
-    radius: 35,
+    height: overviewHeight,
+    radius: defaultRadius(),
     yaw: 0,
     pitch: 0,
     depth: 2.3,
@@ -226,8 +231,8 @@ export function createNavigation({ rooms, ui }) {
   async function home() {
     if (state.mode !== 'atrium' || state.busy) return leave();
     state.angle = 0.72;
-    state.height = innerWidth < 650 ? 5 : 6;
-    state.radius = innerWidth < 650 ? 44 : 35;
+    state.height = overviewHeight;
+    state.radius = defaultRadius();
     return returnToOverview();
   }
 
@@ -273,10 +278,9 @@ export function createNavigation({ rooms, ui }) {
     }
   }
 
-  if (innerWidth < 650) {
-    state.radius = 44;
-    state.height = 5;
-  }
+  window.addEventListener('resize', () => {
+    if (state.mode === 'atrium' && !state.busy) state.radius = defaultRadius();
+  });
   setCamera(overview());
   updateHud();
   return {

@@ -21,6 +21,9 @@
       <stop stop-color="#fff" stop-opacity=".6" />
       <stop offset="1" stop-color="#fff" stop-opacity="0" />
     </radialGradient>
+    <filter id="bench-shadow" x="-30%" width="160%" y="-100%" height="300%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
   </defs>
   <rect width="1600" height="1000" fill="#eef0e9" />
   <path d="M140 126h1320v562H140Z" fill="url(#back)" />
@@ -28,6 +31,12 @@
   <path d="m0 0 140 126v562L0 1000Z" fill="url(#side)" />
   <path d="m1600 0-140 126v562l140 312Z" fill="#d5d9d1" />
   <path d="M140 688h1320l140 312H0Z" fill="url(#floor)" />
+  <g id="architectural-reveals">
+    <path d="M140 126h1320v14H140Z" fill="#bfc4b9" opacity=".45" />
+    <path d="M140 140h14v545h-14Z" fill="#bdc6b7" opacity=".45" />
+    <path d="M1446 140h14v545h-14Z" fill="#b5bfb0" opacity=".45" />
+    <path d="M140 682h1320v7H140Z" fill="#aeb9a6" opacity=".45" />
+  </g>
   <path
     d="M140 688h1320M0 998h1600m-1372-2 403-308m740 308-403-308M0 867h1600M801 688v312"
     stroke="#9da699"
@@ -44,12 +53,28 @@
   </g>
   <ellipse cx="454" cy="430" rx="210" ry="280" fill="url(#pool)" />
   <ellipse cx="1110" cy="430" rx="230" ry="280" fill="url(#pool)" />
+  <g id="exhibit-light-cones" fill="#ffffff" opacity=".13">
+    <path d="M407 108 300 641h230L423 108Z" />
+    <path d="M652 108 545 641h230L668 108Z" />
+    <path d="M932 108 825 641h230L948 108Z" />
+    <path d="M1187 108 1080 641h230L1203 108Z" />
+  </g>
   <g id="museum-bench">
-    <ellipse cx="802" cy="885" rx="268" ry="26" fill="#687461" opacity=".15" />
+    <ellipse
+      cx="802"
+      cy="885"
+      rx="268"
+      ry="26"
+      fill="#687461"
+      opacity=".28"
+      filter="url(#bench-shadow)"
+    />
     <path d="M574 824h454l57 24H527Z" fill="#787e6c" />
     <path d="M527 848h558v15H527Z" fill="#464e41" />
     <path d="M559 862h22v38h-22Zm474 0h22v38h-22Z" fill="#30382d" />
     <path d="M585 828h432m-449 7h466" stroke="#a2a58f" stroke-opacity=".6" />
+    <path d="M1085 848l13-8v16l-13 7Z" fill="#2b3629" />
+    <path d="M527 848h558" stroke="#b0b6a1" stroke-width="1.5" />
   </g>
   <path d="M140 130v556m1320-556v556" stroke="#b7bfb1" stroke-opacity=".4" />
 </svg>

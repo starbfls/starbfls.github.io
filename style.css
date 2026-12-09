@@ -670,3 +670,24 @@ dialog > p:last-child {
 .at-door #world {
   cursor: default;
 }
+
+@media (max-width: 650px) {
+  .floor-nav button {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 5px;
+    text-align: center;
+  }
+  .floor-nav button > span:nth-child(2) {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .floor-nav small {
+    display: none;
+  }
+  .floor-no {
+    font-size: 16px;
+  }
+}

@@ -1,5 +1,8 @@
+import { setupRoomNavigation } from './room-navigation.js';
 import { galleryFrames } from './collections.js';
 import { createPhotoViewer } from './photo-viewer.js';
+
+setupRoomNavigation('gallery');
 
 const wall = document.querySelector('#museum-wall');
 const photos = galleryFrames.filter((frame) => frame.src);

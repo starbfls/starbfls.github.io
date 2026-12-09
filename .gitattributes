@@ -9,3 +9,4 @@
 .editorconfig text eol=lf
 .gitattributes text eol=lf
 .prettierignore text eol=lf
+*.svg text eol=lf

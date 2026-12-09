@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ece8df" />
     <meta
       name="description"
-      content="starbfls 的三维个人空间。沿旋转楼梯，走进书房、影像展厅与实验室。"
+      content="starbfls 的三维个人空间。沿旋转楼梯，走进书房、展厅、实验室与闪耀回廊。"
     />
     <title>拾级 · starbfls 的个人空间</title>
     <link
@@ -35,7 +35,7 @@
         <p class="eyebrow">A HOUSE OF LITTLE WORLDS</p>
         <h1>拾级而上，<br />走进我的世界<span>。</span></h1>
         <p class="intro-copy">一些日常，一些影像，一些未完成的想法。<br />都藏在楼上的房间里。</p>
-        <div class="intro-detail"><span class="line"></span>三层空间 · 三种心境</div>
+        <div class="intro-detail"><span class="line"></span>四层空间 · 四个世界</div>
       </section>
       <div id="pins" aria-label="房间入口"></div>
       <section id="room-info" class="room-info" hidden>
@@ -53,20 +53,7 @@
         <span class="drag-icon">↔</span
         ><span>拖动旋转<span class="hint-divider">/</span>滚轮上下</span>
       </div>
-      <nav class="floor-nav" aria-label="楼层导航">
-        <button data-room="0">
-          <span class="floor-no">01</span><span>栖木书房<small>THE STUDY</small></span
-          ><span class="nav-dot"></span>
-        </button>
-        <button data-room="1">
-          <span class="floor-no">02</span><span>留光展厅<small>THE GALLERY</small></span
-          ><span class="nav-dot"></span>
-        </button>
-        <button data-room="2">
-          <span class="floor-no">03</span><span>深夜实验室<small>THE LAB</small></span
-          ><span class="nav-dot"></span>
-        </button>
-      </nav>
+      <nav class="floor-nav" aria-label="楼层导航"></nav>
       <button class="open-door-button" id="open-door" hidden>开门 →</button>
       <button class="back-button" id="back" hidden>← 返回回廊 <span>ESC</span></button>
       <p class="status" id="status" role="status" aria-live="polite">选一扇门，开始探索</p>
@@ -77,9 +64,9 @@
       <h2>慢慢逛，不着急。</h2>
       <dl>
         <dt>拖动鼠标 / 单指滑动</dt>
-        <dd>在中庭旋转视角；在房间里环顾四周。</dd>
+        <dd>在中庭旋转视角；房间内使用各自的页面控件。</dd>
         <dt>滚轮 / 双指滑动</dt>
-        <dd>在中庭上下移动；在房间里前后移动。</dd>
+        <dd>在中庭上下移动；静态房间页面正常滚动。</dd>
         <dt>点击房门 / 下方楼层</dt>
         <dd>直接平滑移动到门前，先停下来看看门框和外墙。</dd>
         <dt>门前再次点击门扇 / 开门按钮</dt>
@@ -89,7 +76,7 @@
         <dt>ESC / 返回回廊</dt>
         <dd>走出房间；移动中可按 ESC 安全返回。</dd>
       </dl>
-      <p class="dialog-foot">房间里的画作是程序生成的示意作品，可换成自己的照片。</p>
+      <p class="dialog-foot">展厅画框和书房相册仍保留留白，等待照片入藏。</p>
     </dialog>
     <dialog id="art-dialog">
       <button class="dialog-close" aria-label="关闭作品">×</button><img id="art-image" alt="" />

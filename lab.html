@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1720" />
+    <meta name="description" content="深夜实验室：计算机工作站、服务器机柜与机器人实验台。" />
+    <title>深夜实验室 · starbfls</title>
+    <style>
+      html {
+        background: #0b1720;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+    <link rel="stylesheet" href="./styles/rooms.css" />
+    <link rel="stylesheet" href="./styles/lab.css" />
+  </head>
+  <body class="lab-page">
+    <header class="room-header">
+      <a class="room-brand" href="./"
+        ><span class="room-brand-mark">s.</span><span>starbfls<small>深夜实验室</small></span></a
+      >
+      <nav aria-label="房间导航">
+        <a href="./study.html">栖木书房</a><a class="corridor-link" href="./?door=lab">返回回廊</a>
+      </nav>
+    </header>
+    <main class="lab-room" aria-labelledby="lab-title">
+      <div class="lab-scene" id="lab-scene" data-station="compute">
+        <img
+          class="lab-architecture"
+          src="./assets/lab-room.svg"
+          alt="计算机与机器人实验室：双列服务器机柜、带显示器和键盘的工作台、理线设施与机器人实验台。"
+        />
+        <div class="station-highlight" aria-hidden="true"></div>
+        <div class="robot-assembly">
+          <svg
+            class="robot-model"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 480 480"
+            fill="none"
+            role="img"
+            aria-label="带有伺服关节和夹爪的橙色机械臂模型"
+          >
+            <defs>
+              <linearGradient id="robot-orange" x2="1" y2="1">
+                <stop stop-color="#f3bb6c" />
+                <stop offset=".4" stop-color="#d98346" />
+                <stop offset="1" stop-color="#935030" />
+              </linearGradient>
+              <linearGradient id="robot-metal" x2="1" y2="1">
+                <stop stop-color="#98b1b8" />
+                <stop offset=".5" stop-color="#425e6a" />
+                <stop offset="1" stop-color="#233b47" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="242" cy="445" rx="105" ry="20" fill="#04131b" opacity=".5" />
+            <path d="M180 406h125v33H180Z" fill="url(#robot-metal)" stroke="#809ca4" />
+            <ellipse cx="242" cy="407" rx="63" ry="17" fill="#758a8e" />
+            <path d="M206 365h72v42h-72Z" fill="#314b59" />
+            <g class="robot-upper">
+              <path
+                d="m214 356-55-119 27-27 79 135Z"
+                fill="url(#robot-orange)"
+                stroke="#f3c488"
+                stroke-width="2"
+              />
+              <path d="m220 344-45-107m58 101-44-103" stroke="#633d2c" stroke-width="4" />
+              <path d="M233 359c-29-48-34-72-45-116" stroke="#1c323e" stroke-width="10" />
+              <circle cx="185" cy="221" r="37" fill="#263e4c" stroke="#8a9d9e" stroke-width="4" />
+              <circle cx="185" cy="221" r="24" fill="url(#robot-orange)" stroke="#b97a4a" />
+              <g class="robot-forearm">
+                <path
+                  d="m184 198 116-53 20 34-121 62Z"
+                  fill="url(#robot-orange)"
+                  stroke="#f3c488"
+                  stroke-width="2"
+                />
+                <path d="m207 201 78-36m-63 49 72-36" stroke="#7c4c30" stroke-width="4" />
+                <path d="M192 199c29-35 77-51 108-39" stroke="#203440" stroke-width="10" />
+                <circle
+                  cx="310"
+                  cy="163"
+                  r="25"
+                  fill="url(#robot-metal)"
+                  stroke="#bdd1cf"
+                  stroke-width="2"
+                />
+                <circle cx="310" cy="163" r="11" fill="#162c39" />
+                <path d="m329 157 27 9-7 26-28-10Z" fill="url(#robot-metal)" stroke="#a4bbc0" />
+                <path d="m352 175 24-5 15 16m-42 1 11 22 22-2" stroke="#a4bbc0" stroke-width="7" />
+                <path d="m387 187 8 11m-16 7 13-1" stroke="#324b59" stroke-width="5" />
+              </g>
+              <circle cx="240" cy="365" r="45" fill="#263f4c" stroke="#90a7a9" stroke-width="4" />
+              <circle
+                cx="240"
+                cy="365"
+                r="28"
+                fill="url(#robot-orange)"
+                stroke="#e9b172"
+                stroke-width="3"
+              />
+              <circle cx="240" cy="365" r="12" fill="#243b48" />
+              <path d="M213 342h5m45 45h5m-55 0h5m45-45h5" stroke="#d8cbb1" stroke-width="3" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <section class="lab-intro">
+        <p class="room-eyebrow">COMPUTING &amp; ROBOTICS</p>
+        <h1 id="lab-title">深夜实验室</h1>
+        <p>把代码、机器和未完成的想法，<br />放在同一张工作台上。</p>
+      </section>
+      <section class="lab-description" aria-live="polite" aria-atomic="true">
+        <p class="lab-detail-label">实验工位</p>
+        <h2 id="station-title">计算工作站</h2>
+        <p id="station-description">终端、代码与仿真窗口。这里留给算法、程序和反复调试的小实验。</p>
+      </section>
+      <div class="lab-controls">
+        <div class="station-selector" role="group" aria-label="观察实验工位">
+          <button data-station="compute" aria-pressed="true">计算工作站</button
+          ><button data-station="robot" aria-pressed="false">机器人实验台</button
+          ><button data-station="servers" aria-pressed="false">机柜与网络</button>
+        </div>
+        <button id="robot-demo" class="robot-demo" aria-pressed="false">机械臂模型演示</button>
+      </div>
+      <p class="lab-caption" id="robot-status" role="status">模型处于静止状态</p>
+    </main>
+    <script type="module" src="./js/pages/lab.js"></script>
+  </body>
+</html>

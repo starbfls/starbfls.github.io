@@ -4,6 +4,25 @@ const $ = (selector) => document.querySelector(selector);
 
 /** 页面文案、弹窗和门口标签，独立于 WebGL 建模。 */
 export function createUi({ rooms, art, engine }) {
+  const floorNavigation = $('.floor-nav');
+  floorNavigation.replaceChildren();
+  rooms.forEach((room, index) => {
+    const button = document.createElement('button');
+    button.dataset.room = String(index);
+    const number = document.createElement('span');
+    number.className = 'floor-no';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const label = document.createElement('span');
+    label.textContent = room.name;
+    const english = document.createElement('small');
+    english.textContent = room.english;
+    const dot = document.createElement('span');
+    dot.className = 'nav-dot';
+    label.append(english);
+    button.append(number, label, dot);
+    floorNavigation.append(button);
+  });
+
   function setStatus(message) {
     $('#status').textContent = message;
   }

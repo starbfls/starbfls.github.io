@@ -1,5 +1,8 @@
+import { setupRoomNavigation } from './room-navigation.js';
 import { albums } from './collections.js';
 import { setupRecordPlayer } from './record-player.js';
+
+setupRoomNavigation('study');
 
 const shelf = document.querySelector('#bookshelf');
 const dialog = document.querySelector('#book-preview');

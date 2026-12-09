@@ -6,6 +6,8 @@ import { world } from './spatial.js';
 export function createScene(engine) {
   const rooms = ROOM_DEFINITIONS.map((definition) => ({ ...definition }));
   const art = [];
+  const topFloor = (rooms.length - 1) * FLOOR_HEIGHT;
+  const roofHeight = topFloor + 4.2;
   const mat = {
     stone: material('#c8c5b5'),
     edge: material('#e5dfca'),
@@ -24,6 +26,9 @@ export function createScene(engine) {
     blue: material('#63bfcd', { emissive: 1 }),
     pink: material('#ce7fb4', { emissive: 1 }),
     ground: material('#d8d7c9'),
+    labGrid: material('#50576a'),
+    starlight: material('#b4c6e7', { emissive: 1 }),
+    night: material('#283751'),
   };
   const identity = M.identity(),
     pose = M.pose,
@@ -157,9 +162,10 @@ export function createScene(engine) {
     // A shared atrium: every room exists here before its door opens.
     addMesh(ring(0, 10.6, 0.32, 0, TAU, 120), mat.ground, 0, -0.3, 0);
     addMesh(ring(9.9, 10.3, 0.04, 0, TAU, 120), mat.edge, 0, -0.115, 0);
-    addCylinder(0.31, 10.65, mat.stone, 0, 5.25, 0);
-    addCylinder(0.39, 0.16, mat.brass, 0, 10.62, 0);
-    for (let i = 0; i < 3; i++) {
+    const columnHeight = topFloor + 1.05;
+    addCylinder(0.31, columnHeight, mat.stone, 0, columnHeight / 2 - 0.075, 0);
+    addCylinder(0.39, 0.16, mat.brass, 0, topFloor + 1.02, 0);
+    for (let i = 0; i < rooms.length; i++) {
       const y = i * FLOOR_HEIGHT;
       addMesh(ring(4.05, 7.45, 0.26), mat.stone, 0, y - 0.13, 0);
       addMesh(ring(7.4, 7.5, 0.1), mat.edge, 0, y - 0.06, 0);
@@ -205,8 +211,8 @@ export function createScene(engine) {
   }
 
   function buildStaircase() {
-    // 64 individual radial treads, two complete turns, one landing per revolution.
-    const steps = 64;
+    // 每层一圈楼梯；台阶和扶手按房间数量生成。
+    const steps = (rooms.length - 1) * 32;
     for (let i = 0; i < steps; i++) {
       const a = STAIR_START_ANGLE + (i * TAU) / 32,
         y = ((i + 1) * FLOOR_HEIGHT) / 32;
@@ -221,23 +227,20 @@ export function createScene(engine) {
       addCylinder(0.022, 1.02, mat.rail, ...p);
     }
     const helix = [];
-    for (let i = 0; i <= 256; i++)
+    const helixSteps = (rooms.length - 1) * 128;
+    for (let i = 0; i <= helixSteps; i++)
       helix.push(world(3.04, STAIR_START_ANGLE + (i * TAU) / 128, 1.04 + (i * FLOOR_HEIGHT) / 128));
     addTube(helix, 0.047, mat.brass);
   }
 
   function buildSkylight() {
-    // An open skylight ring, suspended pendants and a small ground-floor garden.
-    addMesh(ring(4.05, 7.5, 0.14), mat.edge, 0, 13.8, 0);
-    for (const a of [-1.2, -0.1, 1.5, 4.9]) {
-      const p = world(7.1, a, 11.7);
-      addCylinder(0.105, 4.2, mat.stone, ...p);
-    }
-    for (let i = 0; i < 5; i++) {
-      const a = i * 2.4,
-        p = world(0.9, a, 11.8 - i * 0.7);
-      addTube([[p[0], 13.7, p[2]], p], 0.012, mat.brass);
-      addCylinder(0.14, 0.2, mat.glow, ...p);
+    addMesh(ring(4.05, 7.5, 0.14), mat.edge, 0, roofHeight, 0);
+    // 顶层支柱已由楼层建模生成，不再重复绘制同一批柱体。
+    for (let index = 0; index < 5; index++) {
+      const angle = index * 2.4;
+      const point = world(0.9, angle, roofHeight - 2 - index * 0.7);
+      addTube([[point[0], roofHeight - 0.1, point[2]], point], 0.012, mat.brass);
+      addCylinder(0.14, 0.2, mat.glow, ...point);
     }
     addPlant(-1, 0, 6.2, identity, 1.4);
     addPlant(-1.6, 0, 5.7, identity, 0.8);
@@ -249,10 +252,22 @@ export function createScene(engine) {
     room.parent = pose(...world(7.28, room.angle, room.y), room.angle);
     const p = room.parent,
       wall = material(
-        room.theme === 'study' ? '#9da18b' : room.theme === 'gallery' ? '#e2e0d6' : '#303e50',
+        room.theme === 'study'
+          ? '#9da18b'
+          : room.theme === 'gallery'
+            ? '#e2e0d6'
+            : room.theme === 'starlight'
+              ? '#24314b'
+              : '#303e50',
       ),
       floor = material(
-        room.theme === 'study' ? '#887052' : room.theme === 'gallery' ? '#c9c7bd' : '#39414b',
+        room.theme === 'study'
+          ? '#887052'
+          : room.theme === 'gallery'
+            ? '#c9c7bd'
+            : room.theme === 'starlight'
+              ? '#192b43'
+              : '#39414b',
       ),
       doorMat = material(room.color);
     addBlock(6, 0.2, 5.8, floor, 0, -0.1, 2.8, 0, p);
@@ -297,12 +312,14 @@ export function createScene(engine) {
       study: furnishStudy,
       gallery: furnishGallery,
       lab: furnishLab,
+      starlight: furnishStarlight,
     }[room.theme];
     furnish(room.parent);
     const decorateFacade = {
       study: decorateStudyFacade,
       gallery: decorateGalleryFacade,
       lab: decorateLabFacade,
+      starlight: decorateStarlightFacade,
     }[room.theme];
     decorateFacade(room.parent);
   }
@@ -326,7 +343,7 @@ export function createScene(engine) {
         0.5 + geometry[offset + 1] / height,
       );
     }
-    const dark = room.theme === 'lab';
+    const dark = room.theme === 'lab' || room.theme === 'starlight';
     const background = dark ? '#273540' : '#e9e2cd';
     const label = createTextMaterial(
       `${String(index + 1).padStart(2, '0')}  ${room.name}`,
@@ -395,6 +412,51 @@ export function createScene(engine) {
     addBlock(0.25, 0.3, 0.04, mat.blue, 1.65, 1.41, -0.34, 0, parent);
   }
 
+  function furnishStarlight(parent) {
+    for (let index = 0; index < 5; index++) {
+      const depth = 1 + index;
+      for (const x of [-2.7, 2.7]) {
+        addBlock(0.1, 3.35, 0.1, mat.rail, x, 1.68, depth, 0, parent);
+        addBlock(0.025, 3.2, 0.04, mat.starlight, x - Math.sign(x) * 0.06, 1.68, depth, 0, parent);
+      }
+      addBlock(5.5, 0.1, 0.12, mat.rail, 0, 3.3, depth, 0, parent);
+    }
+    for (const x of [-2.35, 2.35])
+      addBlock(0.025, 0.012, 5.6, mat.starlight, x, 0.02, 2.8, 0, parent);
+    for (let index = 0; index < 25; index++) {
+      const x = Math.sin(index * 2.4) * 2.5;
+      const z = 0.5 + (index % 9) * 0.56;
+      addBlock(0.025, 0.025, 0.025, mat.starlight, x, 3.48, z, 0, parent);
+    }
+  }
+
+  function decorateStarlightFacade(parent) {
+    for (const side of [-1, 1]) {
+      addBlock(1.95, 3.4, 0.08, mat.night, side * 2.01, 1.82, -0.15, 0, parent);
+      addBlock(0.06, 3.14, 0.08, mat.starlight, side * 1.08, 1.58, -0.2, 0, parent);
+      for (let index = 0; index < 11; index++) {
+        addBlock(
+          0.025,
+          0.025,
+          0.025,
+          mat.starlight,
+          side * (1.3 + ((index * 7) % 15) * 0.1),
+          0.45 + ((index * 5) % 13) * 0.21,
+          -0.21,
+          0,
+          parent,
+        );
+      }
+    }
+    addBlock(2.23, 0.06, 0.09, mat.starlight, 0, 3.12, -0.19, 0, parent);
+  }
+
+  function addEmptyArtworkFrame(x, y, z, width, height, angle, parent) {
+    const transform = mul(parent, pose(x, y, z, angle));
+    engine.add(box(width + 0.14, height + 0.14, 0.12), mat.white, transform);
+    engine.add(box(width, height, 0.025), mat.edge, mul(transform, pose(0, 0, 0.08)));
+  }
+
   function furnishStudy(parent) {
     // Plank floor, bookcase, desk, chair, rug, and a standing lamp.
     for (let j = 0; j < 17; j++)
@@ -438,10 +500,10 @@ export function createScene(engine) {
 
   function furnishGallery(parent) {
     for (let j = 0; j < 7; j++) addBlock(6, 0.008, 0.015, mat.white, 0, 0.008, j * 0.8, 0, parent);
-    addArtworkFrame(-1.4, 1.95, 5.48, 1.45, 1.8, Math.PI, parent, 'gallery', 1);
-    addArtworkFrame(1.35, 1.95, 5.48, 1.45, 1.8, Math.PI, parent, 'gallery', 2);
-    addArtworkFrame(-2.88, 1.95, 2.5, 1.45, 1.8, Math.PI / 2, parent, 'gallery', 3);
-    addArtworkFrame(2.88, 1.95, 2.5, 1.45, 1.8, -Math.PI / 2, parent, 'gallery', 4);
+    addEmptyArtworkFrame(-1.4, 1.95, 5.48, 1.45, 1.8, Math.PI, parent);
+    addEmptyArtworkFrame(1.35, 1.95, 5.48, 1.45, 1.8, Math.PI, parent);
+    addEmptyArtworkFrame(-2.88, 1.95, 2.5, 1.45, 1.8, Math.PI / 2, parent);
+    addEmptyArtworkFrame(2.88, 1.95, 2.5, 1.45, 1.8, -Math.PI / 2, parent);
     addBlock(1.8, 0.12, 0.6, mat.wood, 0.1, 0.52, 3.2, 0, parent);
     for (const x of [-0.6, 0.8]) addBlock(0.1, 0.48, 0.4, mat.black, x, 0.24, 3.2, 0, parent);
     for (const x of [-1.5, 1.5]) {
@@ -453,8 +515,8 @@ export function createScene(engine) {
 
   function furnishLab(parent) {
     for (let j = 0; j < 11; j++) {
-      addBlock(5.8, 0.012, 0.015, material('#50576a'), 0, 0.008, j * 0.55, 0, parent);
-      addBlock(0.015, 0.012, 5.6, material('#50576a'), -2.75 + j * 0.55, 0.008, 2.8, 0, parent);
+      addBlock(5.8, 0.012, 0.015, mat.labGrid, 0, 0.008, j * 0.55, 0, parent);
+      addBlock(0.015, 0.012, 5.6, mat.labGrid, -2.75 + j * 0.55, 0.008, 2.8, 0, parent);
     }
     for (const x of [-2.88, 2.88]) addBlock(0.04, 2.7, 0.045, mat.blue, x, 1.7, 4.9, 0, parent);
     addBlock(3, 0.12, 1, mat.black, 0, 0.85, 4.7, 0, parent);

@@ -66,11 +66,18 @@
     <pattern id="frieze" width="50" height="22" patternUnits="userSpaceOnUse">
       <path d="M0 4h40v14H10V9h20" stroke="#9a7c48" stroke-width="2" opacity=".5" />
     </pattern>
+    <filter id="furniture-shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="9" stdDeviation="5" flood-color="#050b06" flood-opacity=".48" />
+    </filter>
   </defs>
   <g id="desk-shadow"><ellipse cx="710" cy="948" rx="610" ry="38" fill="#080b08" opacity=".5" /></g>
-  <g id="complete-writing-desk">
+  <g id="complete-writing-desk" filter="url(#furniture-shadow)">
     <g id="rear-legs" fill="#251a12" stroke="#6e512d" stroke-width="2">
       <path d="M278 676h28l-8 228h-27ZM1141 676h28l12 228h-27Z" />
+    </g>
+    <g fill="#211a11" stroke="#775832" stroke-width="1.4">
+      <path d="M445 706l18 11v170l-18 17Z" />
+      <path d="M1000 706l-17 11v170l17 17Z" />
     </g>
     <g id="drawer-pedestals" fill="url(#wood)" stroke="#9c7946" stroke-width="1.5">
       <path d="M236 697h209v211H236ZM1000 697h210v211h-210Z" />
@@ -121,13 +128,15 @@
       stroke-width="2"
       fill="#c1b489"
     />
-    <path
-      d="M1059 629h72m-36-5V497m-53 10h105l-20-74h-66Z"
-      stroke="url(#gold)"
-      stroke-width="5"
-      fill="#314d35"
-    />
-    <path d="M1036 509h118" stroke="#a18a52" stroke-width="3" />
-    <ellipse cx="1095" cy="629" rx="40" ry="9" fill="url(#gold)" />
+    <g id="desk-lamp" transform="translate(-685 0)">
+      <path
+        d="M1059 629h72m-36-5V497m-53 10h105l-20-74h-66Z"
+        stroke="url(#gold)"
+        stroke-width="5"
+        fill="#314d35"
+      />
+      <path d="M1036 509h118" stroke="#a18a52" stroke-width="3" />
+      <ellipse cx="1095" cy="629" rx="40" ry="9" fill="url(#gold)" />
+    </g>
   </g>
 </svg>

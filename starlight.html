@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a1226" />
+    <meta name="description" content="闪耀回廊：穿过连续的拱架，向星光深处慢慢走去。" />
+    <title>闪耀回廊 · starbfls</title>
+    <style>
+      html {
+        background: #0a1226;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+    <link rel="stylesheet" href="./styles/rooms.css" />
+    <link rel="stylesheet" href="./styles/starlight.css" />
+  </head>
+  <body class="starlight-page">
+    <header class="room-header">
+      <a class="room-brand" href="./"
+        ><span class="room-brand-mark">s.</span><span>starbfls<small>闪耀回廊</small></span></a
+      >
+      <nav aria-label="房间导航">
+        <a href="./gallery.html">留光展厅</a
+        ><a class="corridor-link" href="./?door=starlight">返回回廊</a>
+      </nav>
+    </header>
+    <main class="starlight-room" aria-labelledby="starlight-title">
+      <div class="starlight-scene" id="starlight-scene" data-step="0">
+        <img
+          src="./assets/starlight-corridor.svg"
+          alt="深蓝星空下的长回廊：银色拱架向远处重复，地面的光带通往尽头的一扇门。"
+        />
+        <div class="star-dust" id="star-dust" aria-hidden="true"></div>
+      </div>
+      <section class="starlight-intro">
+        <p class="room-eyebrow">A WALK AMONG THE STARS</p>
+        <h1 id="starlight-title">闪耀回廊</h1>
+        <p>走慢一点，<br />星光会跟上。</p>
+      </section>
+      <div class="corridor-story">
+        <span id="walk-place">回廊入口</span>
+        <p id="walk-caption" aria-live="polite">沿着拱架，向星光深处走一走。</p>
+      </div>
+      <div class="corridor-controls" role="group" aria-label="回廊漫步">
+        <button id="walk-back" disabled>退后一步</button><button id="walk-forward">慢慢向前</button
+        ><button id="starlight-motion" aria-pressed="false">让星光流动</button>
+      </div>
+      <p class="corridor-key-hint">也可使用上下方向键漫步</p>
+    </main>
+    <script type="module" src="./js/pages/starlight.js"></script>
+  </body>
+</html>

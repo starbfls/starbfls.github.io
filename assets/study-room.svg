@@ -66,6 +66,9 @@
     <pattern id="frieze" width="50" height="22" patternUnits="userSpaceOnUse">
       <path d="M0 4h40v14H10V9h20" stroke="#9a7c48" stroke-width="2" opacity=".5" />
     </pattern>
+    <filter id="furniture-shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="9" stdDeviation="5" flood-color="#050b06" flood-opacity=".48" />
+    </filter>
   </defs>
   <rect width="1440" height="1000" fill="url(#wall)" />
   <rect y="105" width="1440" height="575" fill="url(#wallpaper)" />
@@ -96,7 +99,11 @@
     <path d="M92 488h294v22H92Z" fill="url(#wood)" stroke="#b19560" />
     <path d="m127 331 368 283-56 52-316-262Z" fill="#e7d2a0" opacity=".055" />
   </g>
-  <g id="bookcase">
+  <g id="bookcase-depth">
+    <path d="M996 143l20 12v464l-20-10Z" fill="#120e0a" stroke="#765832" />
+    <path d="M451 143l-14 12v464l14-10Z" fill="#120e0a" stroke="#765832" />
+  </g>
+  <g id="bookcase" filter="url(#furniture-shadow)">
     <path d="M451 143h545v480H451Z" fill="#171811" />
     <path
       d="M437 127h575v27H437ZM445 608h559v25H445Z"
@@ -144,6 +151,9 @@
     <path d="M482 434h39v146h-39Z" fill="#6b5333" stroke="#a48853" />
     <path d="M928 437h35v143h-35Z" fill="#514535" stroke="#9f8655" />
     <path d="M486 454h31m-31 104h31m415-104h27m-27 104h27" stroke="#b69b60" />
+    <path d="M466 316h515v9H466Z" fill="#090c07" opacity=".45" />
+    <path d="M466 419h515v9H466Z" fill="#090c07" opacity=".45" />
+    <path d="M466 597h515v9H466Z" fill="#090c07" opacity=".45" />
   </g>
   <g id="classical-picture">
     <path d="M1084 183h213v310h-213Z" fill="#1b1710" stroke="url(#gold)" stroke-width="14" />

@@ -1,0 +1,195 @@
+.starlight-page {
+  background: #0a1226;
+  color: #d9e0ed;
+}
+.starlight-page .room-header {
+  color: #d3dce7;
+  background: linear-gradient(#07102099, transparent);
+}
+.starlight-room {
+  position: relative;
+  min-height: 820px;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.starlight-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform-origin: 50% 56%;
+  transform: scale(var(--walk-scale, 1));
+  transition: transform 1.65s cubic-bezier(0.2, 0.6, 0.25, 1);
+}
+.starlight-scene > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.starlight-intro {
+  position: absolute;
+  left: 7%;
+  top: 17%;
+  pointer-events: none;
+  text-shadow: 0 2px 22px #091122;
+}
+.starlight-intro .room-eyebrow {
+  color: #a1accb;
+}
+.starlight-intro h1 {
+  font-family: 'SimSun', serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 8px;
+  margin: 15px 0 18px;
+}
+.starlight-intro > p:last-child {
+  color: #b4bfd3;
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+.star-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star-dust span {
+  position: absolute;
+  display: block;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #c9dbf2;
+  box-shadow: 0 0 9px #b8c5f8;
+  opacity: 0.6;
+}
+.starlight-scene.is-flowing .star-dust span {
+  animation: star-drift var(--drift-duration, 8s) ease-in-out infinite alternate;
+  animation-delay: var(--drift-delay, 0s);
+}
+@keyframes star-drift {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.4;
+  }
+  to {
+    transform: translate(5px, -12px);
+    opacity: 0.85;
+  }
+}
+.corridor-story {
+  position: absolute;
+  left: 50%;
+  bottom: 160px;
+  width: calc(100% - 48px);
+  max-width: 600px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.corridor-story > span {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: #8294b2;
+  margin-bottom: 12px;
+}
+.corridor-story > p {
+  font-family: 'SimSun', serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #c1cee4;
+}
+.corridor-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 70px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.corridor-controls button {
+  border: 1px solid #52647e;
+  background: #112139cc;
+  color: #c9d6e8;
+  padding: 12px 20px;
+  font-size: 0.875rem;
+  backdrop-filter: blur(8px);
+}
+.corridor-controls button:nth-child(2) {
+  border-color: #afbacd;
+  background: #c1cde0;
+  color: #142340;
+}
+.corridor-controls button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.corridor-key-hint {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #7384a3;
+  letter-spacing: 2px;
+}
+@media (max-width: 700px) {
+  .starlight-room {
+    min-height: 850px;
+  }
+  .starlight-intro {
+    top: 145px;
+    left: 26px;
+  }
+  .starlight-intro .room-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+  }
+  .starlight-intro h1 {
+    font-size: 2.2rem;
+    letter-spacing: 5px;
+  }
+  .starlight-intro > p:last-child {
+    font-size: 0.875rem;
+    line-height: 1.9;
+  }
+  .corridor-story {
+    bottom: 165px;
+  }
+  .corridor-story > p {
+    font-size: 1rem;
+    line-height: 1.8;
+    letter-spacing: 1px;
+  }
+  .corridor-controls {
+    padding: 0 18px;
+    gap: 8px;
+    bottom: 72px;
+  }
+  .corridor-controls button {
+    padding: 12px;
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starlight-scene {
+    transition: none;
+  }
+  .star-dust span {
+    animation: none !important;
+  }
+}
+
+/* 保留回廊拱架，同时让标题在金属高光前保持清晰。 */
+.starlight-intro {
+  isolation: isolate;
+}
+.starlight-intro::before {
+  content: '';
+  position: absolute;
+  inset: -22px -32px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 38% 45%, #081127ee, #081127a6 48%, #08112700 76%);
+}

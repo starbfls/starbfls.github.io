@@ -249,3 +249,47 @@
     aspect-ratio: 0.7;
   }
 }
+
+/* 留出离地距离，画框通过侧边厚度和投影与墙面分离。 */
+@media (min-width: 701px) {
+  .gallery-frame.wall-one {
+    --y: 37%;
+    --h: 25%;
+  }
+  .gallery-frame.wall-two {
+    --y: 34%;
+    --h: 29%;
+  }
+  .gallery-frame.wall-three {
+    --y: 38%;
+    --h: 24%;
+  }
+  .gallery-frame.wall-four {
+    --y: 34%;
+    --h: 29%;
+  }
+  .gallery-frame.side-left,
+  .gallery-frame.side-right {
+    --y: 39%;
+    --h: 22%;
+  }
+}
+.gallery-frame .frame-object {
+  position: relative;
+  box-shadow:
+    3px 4px 0 #2a342c44,
+    12px 17px 23px #26352a26,
+    inset 1px 1px 0 #c9cabc;
+}
+.gallery-frame .frame-object::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: calc(100% + 1px);
+  width: 3px;
+  height: 100%;
+  background: #3c493d66;
+  transform: skewY(42deg);
+  transform-origin: top left;
+  pointer-events: none;
+}
